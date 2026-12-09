@@ -21,7 +21,7 @@ export function createCommentElement(comment) {
         comment.author?.name || "",
       )}" class="flex items-center gap-2 group">
         <div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 overflow-hidden">
-          <img src="${escapeHtml(comment.author?.avatar?.url || "/default-avatar.png")}" class="h-full w-full rounded-full object-cover" />
+          <img src="${escapeHtml(comment.author?.avatar?.url || "/default-avatar.png")}" alt="" class="h-full w-full rounded-full object-cover" />
         </div>
         <span class="font-medium group-hover:underline">${escapeHtml(comment.author?.name || "Unknown")}</span>
       </a>
@@ -71,7 +71,7 @@ export function createReplyElement(reply) {
         reply.author?.name || "",
       )}" class="flex items-center gap-2 group">
         <div class="h-6 w-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 overflow-hidden">
-          <img src="${escapeHtml(reply.author?.avatar?.url || "/default-avatar.png")}" class="h-full w-full rounded-full object-cover" />
+          <img src="${escapeHtml(reply.author?.avatar?.url || "/default-avatar.png")}" alt="" class="h-full w-full rounded-full object-cover" />
         </div>
         <span class="font-medium text-sm group-hover:underline">${escapeHtml(reply.author?.name || "Unknown")}</span>
       </a>
