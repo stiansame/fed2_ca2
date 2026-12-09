@@ -56,69 +56,53 @@
     <!-- Main Content -->
     <main class="flex min-h-screen pt-16">
         <div class="max-w-5xl w-full mx-auto px-4 sm:px-6">
-            <!-- Container for the two columns -->
-            <div class="block md:grid md:grid-cols-12 lg:gap-4 relative">
-                <!-- Search Section -->
-                <div class="md:col-span-4">
-                    <div class="md:sticky md:top-36 bg-white border z-10 rounded-md">
-                        <div class="w-full px-4 py-4">
-                            <!-- Controls container -->
-                            <div class="flex flex-col gap-2 md:gap-4">
-                                <!-- Search container -->
-                                <div class="w-full relative">
-                                    <label for="search" class="sr-only">search</label>
-                                    <i data-feather="search" aria-hidden="true" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4"></i>
-                                    <input type="text" id="search" placeholder="Search posts..."
-                                        class="w-full pl-10 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-sm md:text-base md:py-2 md:pl-10 sm:py-1 sm:pl-8">
-                                </div>
-
-                                <!-- Filter Dropdown -->
-                                <div class="w-full">
-                                    <label for="filterBy" class="sr-only">Filter by</label>
-                                    <select id="filterBy"
-                                        class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-sm md:text-base sm:py-1 sm:px-3 md:py-2 md:px-4">
-                                        <option value="">Filter by</option>
-                                        <option value="allPosts">All posts</option>
-                                        <option value="following">Following</option>
-                                        <option value="fedsPosts">FEDS Posts</option>
-                                        <option value="yourPosts">Your Posts</option>
-                                    </select>
-                                </div>
-
-                                <!-- New Post button -->
-                                <div class="w-full">
-                                    <button id="newPostBtn"
-                                        class="w-full px-3 py-1 bg-blue-700 text-white rounded-md hover:bg-blue-900 flex items-center justify-center gap-2 text-sm md:text-base sm:px-3 sm:py-1 md:px-4 md:py-2">
-                                        <i data-feather="plus" class="h-4 w-4"></i>
-                                        <span>New Post</span>
-                                    </button>
-                                </div>
+            <div class="relative">
+                <!-- Search, filter and New Post: one full-width bar that sticks under the menu -->
+                <div class="md:sticky md:top-16 z-20 pt-4 pb-2 bg-slate-400">
+                    <div class="bg-white border rounded-md shadow-sm px-4 py-3">
+                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3">
+                            <div class="relative w-full sm:flex-1">
+                                <label for="search" class="sr-only">search</label>
+                                <i data-feather="search" aria-hidden="true" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4"></i>
+                                <input type="text" id="search" placeholder="Search posts..."
+                                    class="w-full pl-10 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm md:text-base">
                             </div>
+
+                            <div class="flex-1 sm:flex-none sm:w-48">
+                                <label for="filterBy" class="sr-only">Filter by</label>
+                                <select id="filterBy"
+                                    class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm md:text-base">
+                                    <option value="">Filter by</option>
+                                    <option value="allPosts">All posts</option>
+                                    <option value="following">Following</option>
+                                    <option value="fedsPosts">FEDS Posts</option>
+                                    <option value="yourPosts">Your Posts</option>
+                                </select>
+                            </div>
+
+                            <button id="newPostBtn"
+                                class="shrink-0 px-4 py-2 bg-blue-700 text-white rounded-md hover:bg-blue-900 flex items-center justify-center gap-2 text-sm md:text-base whitespace-nowrap">
+                                <i data-feather="plus" class="h-4 w-4" aria-hidden="true"></i>
+                                <span>New Post</span>
+                            </button>
                         </div>
                     </div>
                 </div>
 
-
-
-
                 <!-- Post Content -->
-                <div class="md:col-span-8">
-                    <div class="notification" style="display:none"></div>
+                <div class="notification" style="display:none"></div>
 
-                    <div class="w-full px-4 py-8">
-                        <h1 id="feedTitle" class="text-2xl font-bold text-gray-900 mb-4">Latest Frontend Shitposting</h1>
-                        <!-- Posts will be inserted here by JavaScript -->
-                        <div class="space-y-6 postsContainer flex flex-col items-center justify-center min-h-80 w-full">
-                            <div class="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-primary"></div>
-                        </div>
-                    </div>
+                <div class="w-full pt-6 pb-8">
+                    <h1 id="feedTitle" class="text-2xl font-bold text-gray-900 mb-4">Latest Frontend Shitposting</h1>
+                    <!-- Posts will be inserted here by JavaScript -->
+                    <div class="postsContainer min-h-80 w-full"></div>
+                </div>
 
-                    <!--Load More Button-->
-                    <div class="text-center px-8 my-6">
-                        <button id="loadMoreBtn" class="w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800">
-                            Load More Posts
-                        </button>
-                    </div>
+                <!--Load More Button-->
+                <div class="text-center my-6">
+                    <button id="loadMoreBtn" class="w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800">
+                        Load More Posts
+                    </button>
                 </div>
 
 

@@ -119,6 +119,8 @@ export async function updatePost(postID) {
 export async function fetchPostsByProfile(userName) {
   try {
     const response = await apiGet(`${PROFILES}/${userName}/posts`, {
+      _author: true,
+      _reactions: true,
       sort: "created",
       sortOrder: "desc",
     });

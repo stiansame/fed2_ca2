@@ -3,7 +3,11 @@ import { PROFILES } from "../api/apiEndpoints.js";
 import { getFromLocalStorage } from "../user/localStorage.js";
 import { createModal } from "../utility/createModal.js";
 import { profileUpdater } from "./updateProfile.js";
-import { renderPosts } from "../posts/renderAllposts.js";
+import {
+  renderPosts,
+  renderPostsSkeleton,
+  renderPostsEmpty,
+} from "../posts/renderAllposts.js";
 import { checkOwnership } from "../user/userChecks.js";
 import { fetchPostsByProfile } from "../posts/apiService.js";
 import { setupFollowButton } from "../utility/handlers/followProfile.js";
@@ -37,6 +41,9 @@ const statsContainers = document.querySelectorAll(
  * Fetch single profile data from the API
  */
 async function fetchSingleProfile() {
+  // Only on first load; a refresh after follow/unfollow keeps the current cards
+  if (!postsContainer.querySelector(".card"))
+    renderPostsSkeleton(postsContainer);
   try {
     const urlParams = new URLSearchParams(window.location.search);
     const profileNameFromUrl = urlParams.get("username");
@@ -90,13 +97,10 @@ async function fetchSingleProfile() {
     profileUpdater();
 
     // Render posts
-    if (profilePosts && profilePosts.length > 0) {
-      renderPosts(profilePosts, undefined, {
-        containerLayout: "grid",
-        cardLayout: "stacked",
-      });
+    if (profilePosts?.length) {
+      renderPosts(profilePosts, postsContainer);
     } else {
-      renderNoPosts();
+      renderPostsEmpty(postsContainer);
     }
   } catch (error) {
     console.error("Failed to fetch profile:", error);
@@ -162,14 +166,6 @@ function renderProfile(profile) {
   attachHoverInfoBox(followingStat, profile.following || [], "Following");
 }
 
-function renderNoPosts() {
-  postsContainer.innerHTML = `
-    <div class="bg-white rounded-lg shadow-md p-6 text-center">
-      <p class="text-gray-600">No posts yet.</p>
-    </div>
-  `;
-}
-
 /**
  * Renders an error state when profile fetching fails
  */
@@ -181,6 +177,7 @@ function renderErrorState() {
     editButton.classList.add("hidden");
   }
 
+  postsContainer.removeAttribute("aria-busy");
   postsContainer.innerHTML = `
     <div class="bg-white rounded-lg shadow-md p-6 text-center">
       <p class="text-red-500">Failed to load profile data. Make sure you are logged in.</p>

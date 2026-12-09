@@ -2,15 +2,18 @@ import { apiGet } from "./api/getAPI.js";
 import { createModal } from "./utility/createModal.js";
 import { newPost } from "./posts/newPost.js";
 import { updateCount } from "./utility/textCounter.js";
-import { renderPosts } from "./posts/renderAllposts.js";
+import {
+  renderPosts,
+  renderPostsSkeleton,
+  renderPostsEmpty,
+} from "./posts/renderAllposts.js";
 import { fetchCurrentUser } from "./user/userChecks.js";
 import { addNewPostListener } from "./utility/eventListeners.js";
-import { escapeHtml } from "./utility/sanitizer.js";
 
 // ---- FEED STATE ----
 let postData = [];
 let page = 1;
-const limit = 10;
+const limit = 12; // divides evenly into 1, 2 and 3 grid columns
 let isLoading = false;
 let currentFilter = "fedsPosts";
 let currentUserFilterUrl;
@@ -46,6 +49,7 @@ const followingFilterUrl = "/social/posts/following";
 async function fetchAndRenderPosts(loadMoreBtn) {
   if (isLoading) return;
   isLoading = true;
+  if (page === 1) renderPostsSkeleton(postsContainer);
 
   // --- TAG FILTER ---
   let filterUrl;
@@ -97,10 +101,19 @@ async function fetchAndRenderPosts(loadMoreBtn) {
     });
 
     postData = [...postData, ...newPosts];
-    renderPosts(postData, postsContainer, {
-      containerLayout: "column",
-      cardLayout: "responsive",
-    });
+    if (postData.length === 0) {
+      renderPostsEmpty(
+        postsContainer,
+        tagFilter
+          ? {
+              query: `#${tagFilter}`,
+              onClear: () => (window.location.href = "/feed/"),
+            }
+          : {},
+      );
+    } else {
+      renderPosts(postData, postsContainer);
+    }
 
     if (newPosts.length === limit) {
       loadMoreBtn.style.display = "block";
@@ -111,6 +124,7 @@ async function fetchAndRenderPosts(loadMoreBtn) {
     page++;
     newPost();
   } catch (err) {
+    postsContainer.removeAttribute("aria-busy");
     postsContainer.innerHTML = `<div class="text-red-600">Error loading posts.</div>`;
     loadMoreBtn.style.display = "none";
     console.error("Failed to fetch posts:", err);
@@ -123,6 +137,7 @@ async function fetchAndRenderPosts(loadMoreBtn) {
 async function fetchAndRenderSearch(loadMoreBtn) {
   if (searchIsLoading) return;
   searchIsLoading = true;
+  if (searchPage === 1) renderPostsSkeleton(postsContainer);
 
   try {
     const { data: newPosts } = await apiGet(
@@ -139,17 +154,19 @@ async function fetchAndRenderSearch(loadMoreBtn) {
 
     searchData = [...searchData, ...newPosts];
 
-    // Show "No results" message if searchData is empty
     if (searchData.length === 0) {
-      postsContainer.innerHTML = `<div class="text-gray-500 text-center py-8 w-full">No posts found for "${escapeHtml(searchQuery)}".</div>`;
+      renderPostsEmpty(postsContainer, {
+        query: searchQuery,
+        onClear: () => {
+          searchInput.value = "";
+          searchInput.dispatchEvent(new Event("input"));
+        },
+      });
       loadMoreBtn.style.display = "none";
       return;
     }
 
-    renderPosts(searchData, postsContainer, {
-      containerLayout: "column",
-      cardLayout: "responsive",
-    });
+    renderPosts(searchData, postsContainer);
 
     if (newPosts.length === limit) {
       loadMoreBtn.style.display = "block";
@@ -159,6 +176,7 @@ async function fetchAndRenderSearch(loadMoreBtn) {
 
     searchPage++;
   } catch (err) {
+    postsContainer.removeAttribute("aria-busy");
     postsContainer.innerHTML = `<div class="text-red-600">Error loading search results.</div>`;
     loadMoreBtn.style.display = "none";
     console.error("Failed to fetch search posts:", err);
