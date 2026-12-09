@@ -1,5 +1,4 @@
 import { displayNotification } from "../utility/displayUserNotifications.js";
-import { addPostEventListeners } from "../utility/eventListeners.js";
 
 //modalElements to update
 const editModalPostTitle = document.getElementById("editTitle");
@@ -17,7 +16,7 @@ export function createPostCard(postData, followerCount) {
   if (!postData) {
     displayNotification(
       "Unable to render post: No post data provided",
-      "error"
+      "error",
     );
     return document.createElement("div");
   }

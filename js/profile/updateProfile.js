@@ -12,9 +12,9 @@ const userData = getFromLocalStorage("profile");
 /**
  * Attaches submit handler to the update profile form after modal is rendered
  */
-export function profileUpdater(onSuccess) {
+export function profileUpdater() {
   const submitBtn = document.querySelector(
-    "#updateProfileForm button[type='submit']"
+    "#updateProfileForm button[type='submit']",
   );
   const form = document.getElementById("updateProfileForm");
 

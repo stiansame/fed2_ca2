@@ -20,7 +20,7 @@ export function displayNotification(message, type = "info") {
       "mt-2",
       "p-2",
       "rounded-md",
-      "border"
+      "border",
     );
 
     // Color by type
@@ -29,28 +29,28 @@ export function displayNotification(message, type = "info") {
         notification.classList.add(
           "bg-green-100",
           "text-green-800",
-          "border-green-300"
+          "border-green-300",
         );
         break;
       case "error":
         notification.classList.add(
           "bg-red-100",
           "text-red-800",
-          "border-red-300"
+          "border-red-300",
         );
         break;
       case "warning":
         notification.classList.add(
           "bg-yellow-100",
           "text-yellow-800",
-          "border-yellow-300"
+          "border-yellow-300",
         );
         break;
       default:
         notification.classList.add(
           "bg-blue-100",
           "text-blue-800",
-          "border-blue-300"
+          "border-blue-300",
         );
     }
 

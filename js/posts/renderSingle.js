@@ -25,7 +25,7 @@ import { updateCount } from "../utility/textCounter.js";
 // Global state
 let postData = null;
 let comments = [];
-let currentUser = null;
+const currentUser = null;
 let followerCount = null;
 
 /**
@@ -78,7 +78,7 @@ async function initPage() {
           });
         }
       }
-    } catch (err) {
+    } catch {
       const list = document.getElementById("authorLatestPosts");
       if (list)
         list.innerHTML = "<li class='text-gray-500'>Could not load posts.</li>";
@@ -113,7 +113,6 @@ async function initPage() {
     // Modals
 
     //Call Modal for editing Post
-    const modal = document.getElementById("editModal");
     createModal({
       openButtonSelector: "#editPostBtn",
       modalId: "editModal",
@@ -135,16 +134,15 @@ async function initPage() {
       closeButtonId: "closeCommentModal",
       formId: "commentForm",
 
-      onOpen: (btn, modal) => {
+      onOpen: (btn) => {
         currentPostId = btn.dataset.postId;
       },
       onSubmit: async () => {
         await postComment(
           currentPostId,
           null,
-          document.querySelector("#commentContent").value
+          document.querySelector("#commentContent").value,
         );
-        const updatedPost = await fetchPost(currentPostId);
         await refreshAll(currentPostId, currentUser, followerCount);
       },
     });
@@ -153,7 +151,7 @@ async function initPage() {
     feather.replace();
 
     // Now set up event listeners and reaction state after icons are processed
-    addPostEventListeners(card, postData.id, postData.author.name);
+    addPostEventListeners(card, postData.id);
     isReacted(card, postData);
 
     // Fetch and render comments
@@ -167,7 +165,7 @@ async function initPage() {
       modalId: "replyModal",
       closeButtonId: "closeReplyModal",
       formId: "replyForm",
-      onOpen: (btn, modal) => {
+      onOpen: (btn) => {
         currentPostId = btn.dataset.postId;
         currentCommentId = Number(btn.dataset.commentId);
       },
@@ -175,7 +173,6 @@ async function initPage() {
         const replyValue = document.querySelector("#replyContent").value;
 
         await postComment(currentPostId, currentCommentId, replyValue);
-        const updatedPost = await fetchPost(currentPostId);
         await refreshAll(currentPostId, currentUser, followerCount);
       },
     });

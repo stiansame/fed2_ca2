@@ -58,7 +58,7 @@ export async function fetchComments(postId) {
 
     const comments = response.data.comments || [];
     const sortedComments = comments.sort(
-      (a, b) => new Date(b.created) - new Date(a.created)
+      (a, b) => new Date(b.created) - new Date(a.created),
     );
     return sortedComments;
   } catch (error) {

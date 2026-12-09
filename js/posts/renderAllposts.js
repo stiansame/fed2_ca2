@@ -6,7 +6,7 @@ import { createLikeButtonHandler } from "../utility/handlers/likeHandlers.js";
 export function renderPosts(
   posts,
   container = document.querySelector(".postsContainer"),
-  options = {}
+  options = {},
 ) {
   if (!container) {
     console.error("renderPosts: No container element provided or found.");
@@ -80,7 +80,7 @@ export function renderPosts(
                  class="px-2 py-0.5 bg-gray-200 text-gray-800 text-xs rounded-full hover:bg-gray-300 transition-colors">
                 #${tag}
               </a>
-            `
+            `,
                 )
                 .join("") || ""
             }

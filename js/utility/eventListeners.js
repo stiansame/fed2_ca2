@@ -8,9 +8,8 @@ import { refreshAll } from "../utility/handlers/refreshAll.js";
  *
  * @param {HTMLElement} card - The root element of the post card.
  * @param {string} postId - The ID of the post.
- * @param {string} authorName - The name of the post author.
  */
-export function addPostEventListeners(card, postId, authorName) {
+export function addPostEventListeners(card, postId) {
   const likeBtn = card.querySelector("#postLikeBtn");
   if (likeBtn) {
     // Use the new handler that works with server-side data
@@ -69,7 +68,7 @@ export function modalSubmitEventListener(modal) {
 export function addCommentEventListeners(container) {
   // Reply buttons
   container.querySelectorAll(".reply-comment-btn").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
+    btn.addEventListener("click", () => {
       displayNotification("Reply mode activated", "info");
     });
   });

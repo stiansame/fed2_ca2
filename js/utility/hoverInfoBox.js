@@ -27,22 +27,20 @@ export function attachHoverInfoBox(targetElem, usersArr, label) {
 
   function showInfoBox(e) {
     // Limit to 20 names, then ellipsis
-    let displayArr = usersArr ? usersArr.slice(0, 20) : [];
-    let overflow = usersArr && usersArr.length > 20;
-    let innerHtml =
-      `<div class="font-bold text-blue-400 mb-1">${label}</div>` +
-      (displayArr.length
-        ? displayArr
-            .map(
-              (u) =>
-                `<div class="truncate font-medium hover:text-blue-200 cursor-default">${
-                  u.name || u.username || "Unknown"
-                }</div>`
-            )
-            .join("")
-        : "<div class='text-gray-400 italic'>None found</div>") +
-      (overflow ? `<div class="text-gray-400 italic">...and more</div>` : "") +
-      `<div id="hoverInfoBoxPointer" class="absolute left-1/2 -top-2.5 -translate-x-1/2 w-4 h-4 z-[-1]"></div>`;
+    const displayArr = usersArr ? usersArr.slice(0, 20) : [];
+    const overflow = usersArr && usersArr.length > 20;
+    const names = displayArr.length
+      ? displayArr
+          .map(
+            (u) =>
+              `<div class="truncate font-medium hover:text-blue-200 cursor-default">${u.name || u.username || "Unknown"}</div>`,
+          )
+          .join("")
+      : "<div class='text-gray-400 italic'>None found</div>";
+    const more = overflow
+      ? `<div class="text-gray-400 italic">...and more</div>`
+      : "";
+    const innerHtml = `<div class="font-bold text-blue-400 mb-1">${label}</div>${names}${more}<div id="hoverInfoBoxPointer" class="absolute left-1/2 -top-2.5 -translate-x-1/2 w-4 h-4 z-[-1]"></div>`;
 
     infoBox.innerHTML = innerHtml;
 

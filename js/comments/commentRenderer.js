@@ -39,7 +39,7 @@ export function renderComments(comments, currentUser, container) {
 
   // Render parent comments with their replies
   parentComments.forEach((comment) => {
-    const commentElement = createCommentElement(comment, currentUser);
+    const commentElement = createCommentElement(comment);
 
     // Add replies if any
     if (repliesByParent[comment.id] && repliesByParent[comment.id].length > 0) {
@@ -48,7 +48,7 @@ export function renderComments(comments, currentUser, container) {
         "mt-3 pl-6 border-l-2 border-gray-100 space-y-3";
 
       repliesByParent[comment.id].forEach((reply) => {
-        const replyElement = createReplyElement(reply, currentUser);
+        const replyElement = createReplyElement(reply);
         repliesContainer.appendChild(replyElement);
       });
 

@@ -133,7 +133,7 @@ async function fetchAndRenderSearch(loadMoreBtn) {
         _reactions: true,
         sort: "created",
         sortOrder: "desc",
-      }
+      },
     );
 
     searchData = [...searchData, ...newPosts];
@@ -173,8 +173,8 @@ searchInput.addEventListener("input", () => {
     feedTitle.textContent = searchQuery
       ? "Search Results"
       : tagFilter
-      ? `Posts tagged #${tagFilter}`
-      : "Latest Frontend Shitposting";
+        ? `Posts tagged #${tagFilter}`
+        : "Latest Frontend Shitposting";
   }
 
   if (!searchQuery) {
@@ -269,9 +269,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     modalId: "modal",
     closeButtonId: "closeModal",
     formId: "newPostForm",
-    onSubmit: ({ form }) => {
-      /* ... */
-    },
+    onSubmit: () => {},
   });
 
   // Initial feed load

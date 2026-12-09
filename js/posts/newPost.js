@@ -39,7 +39,7 @@ export function newPost() {
               .split(",")
               .map((tag) => tag.trim())
               .filter((tag) => tag)
-              .concat("feds")
+              .concat("feds"),
           ),
         ],
         media: {
@@ -57,7 +57,7 @@ export function newPost() {
         "bg-green-100",
         "text-green-800",
         "border",
-        "border-green-300"
+        "border-green-300",
       );
     } catch (error) {
       //display message
@@ -66,7 +66,7 @@ export function newPost() {
         "bg-red-100",
         "text-red-800",
         "border",
-        "border-red-300"
+        "border-red-300",
       );
     }
     //remove message and close modal

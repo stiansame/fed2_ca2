@@ -1,6 +1,4 @@
-import { displayNotification } from "../displayUserNotifications.js";
 import { apiPut } from "../../api/putAPI.js";
-import { apiGet } from "../../api/getAPI.js";
 import { fetchCurrentUser } from "../../user/userChecks.js";
 import { findHeartIcon, updateHeartIcon } from "./findReactions.js";
 
@@ -23,12 +21,6 @@ export function createLikeButtonHandler(card, postId) {
 
       // Get current user's name
       const { name: username } = await fetchCurrentUser();
-
-      // Fetch current post's reaction data
-      const originalPost = await apiGet(`/social/posts/${postId}`);
-      const originalReactors =
-        originalPost.reactions?.flatMap((r) => r.reactors) || [];
-      const wasReacted = originalReactors.includes(username);
 
       // Always use /react/{reaction}
       const reaction = "❤️";
@@ -57,12 +49,6 @@ export function createLikeButtonHandler(card, postId) {
       if (countElement) {
         countElement.textContent = totalReactions;
       }
-
-      // Return the updated result
-      return {
-        totalReactions,
-        wasReacted: updatedReacted,
-      };
     } catch (error) {
       console.error("Error fetching post reaction data:", error);
     }

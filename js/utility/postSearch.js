@@ -4,7 +4,7 @@ import { renderPosts } from "../posts/renderAllposts.js";
 export function setupInstantPostSearch(
   inputElement,
   resultsContainer,
-  options = {}
+  options = {},
 ) {
   const debounceMs = options.debounceMs || 300;
   const onReset =
@@ -26,7 +26,7 @@ export function setupInstantPostSearch(
 
       try {
         const json = await apiGet(
-          `/social/posts/search?q=${encodeURIComponent(query)}`
+          `/social/posts/search?q=${encodeURIComponent(query)}`,
         );
 
         const posts = json.data || [];

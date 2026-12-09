@@ -39,7 +39,7 @@ async function registerUser(url, userData) {
     displayNotification(
       error.message ||
         "Registration failed. Please check the details and try again.",
-      "error"
+      "error",
     );
     return false;
   }
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!validateEmail(email)) {
       displayNotification(
         "Please enter a valid email address. Must be @stud.noroff or @noroff domain",
-        "error"
+        "error",
       );
       return;
     }
@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!validatePassword(password)) {
       displayNotification(
         "Password must be at least 8 characters long.",
-        "info"
+        "info",
       );
       return;
     }
