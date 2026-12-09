@@ -2,7 +2,20 @@ import { truncateTextAtWordBoundary } from "../utility/textTruncater.js";
 import { formatTimeAgo } from "../utility/dateFormatter.js";
 import { isReacted } from "../utility/handlers/postHandlers.js";
 import { createLikeButtonHandler } from "../utility/handlers/likeHandlers.js";
+import { escapeHtml } from "../utility/sanitizer.js";
 
+/**
+ * Replaces the content of a container with one clickable card per post.
+ * Each card shows image, title, author/date, a shortened body, tags and a like button wired to the API;
+ * clicking the card (outside buttons and links) opens the single-post page.
+ *
+ * @param {Array<object>} posts - Post objects from the Noroff API.
+ * @param {HTMLElement} [container] - Element to render into; defaults to the first .postsContainer on the page.
+ * @param {object} [options={}] - Layout options.
+ * @param {"column"|"grid"} [options.containerLayout="column"] - "grid" for a 1–3 column grid, otherwise a single column.
+ * @param {"responsive"|string} [options.cardLayout="responsive"] - "responsive" puts image and text side by side on wider screens.
+ * @returns {void}
+ */
 export function renderPosts(
   posts,
   container = document.querySelector(".postsContainer"),
@@ -42,15 +55,15 @@ export function renderPosts(
     const authorInfo =
       containerLayout === "grid"
         ? `${postDate}`
-        : `By ${post.author?.name || "Unknown"} <em>${postDate}</em>`;
+        : `By ${escapeHtml(post.author?.name || "Unknown")} <em>${postDate}</em>`;
 
     // -- Like button: add id="postLikeBtn" and class "like-btn", count span --
     card.innerHTML = `
       <!-- Image Wrapper -->
       <div class="image-wrapper h-48 md:h-full relative overflow-hidden" style="padding-top: 75%;">
         <img 
-          src="${post.media?.url || "../api/images/posts/fallback.jpg"}" 
-          alt="${post.title || "Post Image"}"
+          src="${escapeHtml(post.media?.url || "../api/images/posts/fallback.jpg")}"
+          alt="${escapeHtml(post.title || "Post Image")}"
           loading="lazy"
           class="image w-full h-full object-cover absolute top-0 left-0"
         >
@@ -58,7 +71,7 @@ export function renderPosts(
       <div class="flex flex-col">
         <div class="p-4">
           <h3 class="text-lg font-semibold text-gray-800">
-            ${post.title || "Untitled"}
+            ${escapeHtml(post.title || "Untitled")}
           </h3>
           <p class="text-xs text-gray-500 mb-2">${authorInfo}</p>
           <div class="prose max-w-none">
@@ -78,7 +91,7 @@ export function renderPosts(
                   (tag) => `                  
               <a href="/feed/index.html?tag=${encodeURIComponent(tag)}" 
                  class="px-2 py-0.5 bg-gray-200 text-gray-800 text-xs rounded-full hover:bg-gray-300 transition-colors">
-                #${tag}
+                #${escapeHtml(tag)}
               </a>
             `,
                 )

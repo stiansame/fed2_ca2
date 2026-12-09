@@ -1,7 +1,13 @@
 import { apiPost } from "../api/postAPI.js";
 import { POSTS } from "../api/apiEndpoints.js";
-import { sanitizeHtml } from "../utility/sanitizer.js";
 
+/**
+ * Attaches the submit handler for the new-post form (#submitPostBtn).
+ * On click it adds the "feds" tag, posts to the API, shows a success or
+ * error message in the form, and after 1.5 seconds closes the modal and reloads the page.
+ *
+ * @returns {void}
+ */
 export function newPost() {
   const postBtn = document.getElementById("submitPostBtn");
 
@@ -25,14 +31,14 @@ export function newPost() {
     form.appendChild(alertEl);
 
     try {
-      // Sanitize and convert < and > to HTML entities
-      const sanitizedTitle = sanitizeHtml(postTitle.value);
-      const sanitizedContent = sanitizeHtml(postContent.value);
+      // Stored as typed; the renderers escape it before it reaches the page
+      const title = postTitle.value;
+      const body = postContent.value;
 
       // Make post content into an object and attach feds-tag
       const newPost = {
-        title: sanitizedTitle,
-        body: sanitizedContent,
+        title,
+        body,
         tags: [
           ...new Set(
             postTags.value
@@ -44,7 +50,7 @@ export function newPost() {
         ],
         media: {
           url: postImageurl.value.trim(),
-          alt: `image for ${sanitizedTitle}`,
+          alt: `image for ${title}`,
         },
       };
 

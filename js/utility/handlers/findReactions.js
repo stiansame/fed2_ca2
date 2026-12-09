@@ -18,9 +18,12 @@ export function findHeartIcon(card) {
 }
 
 /**
- * Updates the heart icon's appearance based on liked state
- * @param {SVGElement} iconElement - The heart icon SVG element
- * @param {boolean} isLiked - Whether the post is liked
+ * Colours the heart icon red when liked and resets it otherwise, and stores the state in data-liked.
+ * Does nothing if no icon is given.
+ *
+ * @param {SVGElement|null} iconElement - The heart icon SVG element.
+ * @param {boolean|string} isLiked - Whether the post is liked (true or the string "true").
+ * @returns {void}
  */
 export function updateHeartIcon(iconElement, isLiked) {
   if (!iconElement) return;

@@ -1,11 +1,14 @@
-/**
- * Initialize and handle hover info-box for follower/following.
- *
- * @param {HTMLElement} targetElem - The DOM element to attach hover to.
- * @param {Array} usersArr - Array of user objects (must have 'name' or 'username' property).
- * @param {string} label - Label to display in info box ("Followers", "Following", etc).
- */
+import { escapeHtml } from "./sanitizer.js";
 
+/**
+ * Shows a floating box listing users (max 20, then "...and more") while the mouse is over an element.
+ * Creates one shared #hoverInfoBox element in the body the first time it is used.
+ *
+ * @param {HTMLElement} targetElem - The element that shows the box on hover.
+ * @param {Array<object>} usersArr - Users to list; each shown by name, or username.
+ * @param {string} label - Heading shown in the box, e.g. "Followers".
+ * @returns {void}
+ */
 export function attachHoverInfoBox(targetElem, usersArr, label) {
   let infoBox = document.getElementById("hoverInfoBox");
   if (!infoBox) {
@@ -33,7 +36,7 @@ export function attachHoverInfoBox(targetElem, usersArr, label) {
       ? displayArr
           .map(
             (u) =>
-              `<div class="truncate font-medium hover:text-blue-200 cursor-default">${u.name || u.username || "Unknown"}</div>`,
+              `<div class="truncate font-medium hover:text-blue-200 cursor-default">${escapeHtml(u.name || u.username || "Unknown")}</div>`,
           )
           .join("")
       : "<div class='text-gray-400 italic'>None found</div>";

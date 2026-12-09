@@ -5,9 +5,11 @@ import { apiPost } from "../api/postAPI.js";
 import { apiDelete } from "../api/deleteAPI.js";
 
 /**
- * Fetches post data by ID
- * @param {string} postId - ID of the post to fetch
- * @returns {Promise<Object>} - Post data
+ * Fetches a single post including its author, comments and reactions.
+ *
+ * @param {string|number} postId - ID of the post to fetch.
+ * @returns {Promise<object>} The post data.
+ * @throws {Error} If the request fails (the error is also logged).
  */
 export async function fetchPost(postId) {
   try {
@@ -25,9 +27,11 @@ export async function fetchPost(postId) {
 }
 
 /**
- * Fetches profile data by name
- * @param {string} profileName - Name of the profile
- * @returns {Promise<Object>} - Profile data
+ * Fetches a profile including its followers.
+ *
+ * @param {string} profileName - Name of the profile.
+ * @returns {Promise<object>} The profile data.
+ * @throws {Error} If the request fails (the error is also logged).
  */
 export async function fetchProfileData(profileName) {
   try {
@@ -43,9 +47,11 @@ export async function fetchProfileData(profileName) {
 }
 
 /**
- * Fetches comments for a post
- * @param {string} postId - ID of the post
- * @returns {Promise<Array>} - Array of comments
+ * Fetches the comments of a post, newest first.
+ *
+ * @param {string|number} postId - ID of the post.
+ * @returns {Promise<Array<object>>} The comments sorted by creation date, newest first (empty if none).
+ * @throws {Error} If the request fails (the error is also logged).
  */
 export async function fetchComments(postId) {
   try {
@@ -67,8 +73,12 @@ export async function fetchComments(postId) {
   }
 }
 /**
- * Update post
- * @param {string} postID - ID of the post
+ * Reads the edit-post form (title, content, comma-separated tags, image URL) and saves it to the post.
+ * Does nothing if the edit form or its update button is not on the page.
+ *
+ * @param {string|number} postID - ID of the post to update.
+ * @returns {Promise<void>} Resolves when the post has been updated.
+ * @throws {Error} If the update request fails (the error is also logged).
  */
 export async function updatePost(postID) {
   const updateBtn = document.getElementById("updatePostBtn");
@@ -100,9 +110,11 @@ export async function updatePost(postID) {
 }
 
 /**
- * Fetches posts data by name
- * @param {string} profileName - Name of the profile
- * @returns {Promise<Object>} - posts data
+ * Fetches all posts made by a profile, newest first.
+ *
+ * @param {string} userName - Name of the profile.
+ * @returns {Promise<Array<object>>} The profile's posts.
+ * @throws {Error} If the request fails (the error is also logged).
  */
 export async function fetchPostsByProfile(userName) {
   try {
@@ -118,12 +130,14 @@ export async function fetchPostsByProfile(userName) {
 }
 
 /**
+ * Posts a comment on a post, or a reply when replyToId is given.
  *
- * @param {string} postId - ID of the post
- * @param {Number} replyToId - ID of the comment to reply to
- * @param {Object} contentValue - body and replyToID for comment
+ * @param {string|number} postId - ID of the post.
+ * @param {number|null} [replyToId=null] - ID of the comment to reply to, or null for a top-level comment.
+ * @param {string} contentValue - The comment text.
+ * @returns {Promise<void>} Resolves when the comment has been posted.
+ * @throws {Error} If the request fails (the error is also logged).
  */
-
 export async function postComment(postId, replyToId = null, contentValue) {
   try {
     const body = contentValue;
@@ -140,18 +154,35 @@ export async function postComment(postId, replyToId = null, contentValue) {
   }
 }
 
-export function deleteComment(postId, commentId) {
+/**
+ * Deletes a comment from a post.
+ *
+ * @param {string|number} postId - ID of the post the comment belongs to.
+ * @param {string|number} commentId - ID of the comment to delete.
+ * @returns {Promise<void>} Resolves when the comment has been deleted.
+ * @throws {Error} If the request fails (the error is also logged).
+ */
+export async function deleteComment(postId, commentId) {
   try {
-    apiDelete(`/social/posts/${postId}/comment/${commentId}`);
+    await apiDelete(`/social/posts/${postId}/comment/${commentId}`);
   } catch (error) {
     console.error("Failed to delete comment", error);
+    throw error;
   }
 }
 
-export function deletePost(postId) {
+/**
+ * Deletes a post.
+ *
+ * @param {string|number} postId - ID of the post to delete.
+ * @returns {Promise<void>} Resolves when the post has been deleted.
+ * @throws {Error} If the request fails (the error is also logged).
+ */
+export async function deletePost(postId) {
   try {
-    apiDelete(`/social/posts/${postId}`);
+    await apiDelete(`/social/posts/${postId}`);
   } catch (error) {
-    console.error("Failed to delete comment", error);
+    console.error("Failed to delete post", error);
+    throw error;
   }
 }

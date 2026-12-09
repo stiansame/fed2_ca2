@@ -2,11 +2,12 @@ import { fetchCurrentUser } from "../../user/userChecks.js";
 import { findHeartIcon, updateHeartIcon } from "./findReactions.js";
 
 /**
- * Updates the post card to reflect if the current user has reacted to it
- * and updates the like counter with accurate count
+ * Updates a post card's heart icon to show whether the logged-in user has reacted,
+ * and sets the like counter from the post's reaction count. Errors are logged, not thrown.
  *
- * @param {HTMLElement} card - The post card element
- * @param {Object} postData - The post data from the server
+ * @param {HTMLElement} card - The post card element.
+ * @param {object} postData - Post object from the Noroff API (with reactions and _count).
+ * @returns {Promise<void>} Resolves when the card has been updated.
  */
 export async function isReacted(card, postData) {
   try {
@@ -38,9 +39,9 @@ export async function isReacted(card, postData) {
 /**
  * Checks if a user has reacted to a post
  *
- * @param {Object} post - The post data
+ * @param {object} post - The post data
  * @param {string} name - The username to check
- * @returns {boolean} - Whether the user has reacted
+ * @returns {boolean} Whether the user has reacted
  */
 function hasReacted(post, name) {
   return (

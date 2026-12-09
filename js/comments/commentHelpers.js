@@ -1,6 +1,14 @@
 import { formatTimeAgo } from "../utility/dateFormatter.js";
 import { checkOwnership } from "../user/userChecks.js";
+import { escapeHtml } from "../utility/sanitizer.js";
 
+/**
+ * Builds the DOM element for a top-level comment, with author link, avatar, time, body and reply/delete buttons.
+ * The delete button is shown only if the logged-in user owns the comment.
+ *
+ * @param {object} comment - Comment object from the Noroff API (id, postId, body, created, author).
+ * @returns {HTMLDivElement} The comment element (not yet inserted in the page).
+ */
 export function createCommentElement(comment) {
   const div = document.createElement("div");
   div.className = "p-4";
@@ -13,19 +21,15 @@ export function createCommentElement(comment) {
         comment.author?.name || "",
       )}" class="flex items-center gap-2 group">
         <div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 overflow-hidden">
-          <img src="${
-            comment.author?.avatar?.url || "/default-avatar.png"
-          }" class="h-full w-full rounded-full object-cover" />
+          <img src="${escapeHtml(comment.author?.avatar?.url || "/default-avatar.png")}" class="h-full w-full rounded-full object-cover" />
         </div>
-        <span class="font-medium group-hover:underline">${
-          comment.author?.name || "Unknown"
-        }</span>
+        <span class="font-medium group-hover:underline">${escapeHtml(comment.author?.name || "Unknown")}</span>
       </a>
       <div class="flex-grow">
         <span class="text-xs text-gray-500">${formatTimeAgo(
           comment.created,
         )}</span>
-        <p class="text-gray-800 mt-2">${comment.body}</p>
+        <p class="text-gray-800 mt-2">${escapeHtml(comment.body)}</p>
         <div class="mt-2 flex items-center justify-between w-full px-4">
           <button class="reply-comment-btn text-xs text-gray-600 hover:text-blue-700" data-comment-id="${
             comment.id
@@ -49,6 +53,13 @@ export function createCommentElement(comment) {
   return div;
 }
 
+/**
+ * Builds the DOM element for a reply to a comment, with author link, avatar, time, body and a delete button.
+ * The delete button is shown only if the logged-in user owns the reply.
+ *
+ * @param {object} reply - Reply (comment) object from the Noroff API (id, postId, body, created, author).
+ * @returns {HTMLDivElement} The reply element (not yet inserted in the page).
+ */
 export function createReplyElement(reply) {
   const div = document.createElement("div");
   div.className = "pt-2 bg-gray-50 p-2 rounded-md";
@@ -60,19 +71,15 @@ export function createReplyElement(reply) {
         reply.author?.name || "",
       )}" class="flex items-center gap-2 group">
         <div class="h-6 w-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 overflow-hidden">
-          <img src="${
-            reply.author?.avatar?.url || "/default-avatar.png"
-          }" class="h-full w-full rounded-full object-cover" />
+          <img src="${escapeHtml(reply.author?.avatar?.url || "/default-avatar.png")}" class="h-full w-full rounded-full object-cover" />
         </div>
-        <span class="font-medium text-sm group-hover:underline">${
-          reply.author?.name || "Unknown"
-        }</span>
+        <span class="font-medium text-sm group-hover:underline">${escapeHtml(reply.author?.name || "Unknown")}</span>
       </a>
       <div class="w-full px-4">
         <span class="text-xs text-gray-500">${formatTimeAgo(
           reply.created,
         )}</span>
-        <p class="text-gray-800 text-sm mt-1">${reply.body}</p>
+        <p class="text-gray-800 text-sm mt-1">${escapeHtml(reply.body)}</p>
         <div class="mt-2 flex justify-end w-full px-4">
           <button class="delete-comment-btn text-xs text-gray-600 hover:text-red-700 hidden" data-comment-id="${
             reply.id

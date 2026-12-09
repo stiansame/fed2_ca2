@@ -1,6 +1,7 @@
 import js from "@eslint/js";
 import globals from "globals";
 import prettier from "eslint-config-prettier";
+import jsdoc from "eslint-plugin-jsdoc";
 
 export default [
   { ignores: ["node_modules/", "css/", "**/*.min.js"] },
@@ -14,7 +15,25 @@ export default [
       sourceType: "module",
       globals: { ...globals.browser, feather: "readonly" },
     },
+    plugins: { jsdoc },
     rules: {
+      "jsdoc/require-jsdoc": [
+        "error",
+        {
+          publicOnly: true,
+          require: {
+            FunctionDeclaration: true,
+            ArrowFunctionExpression: true,
+            FunctionExpression: true,
+          },
+        },
+      ],
+      "jsdoc/require-param": "error",
+      "jsdoc/require-param-type": "error",
+      "jsdoc/require-returns": "error",
+      "jsdoc/require-returns-type": "error",
+      "jsdoc/check-param-names": "error",
+      "jsdoc/check-types": "error",
       "no-multiple-empty-lines": ["error", { max: 1, maxEOF: 0, maxBOF: 0 }],
       "prefer-const": "error",
       "no-unused-expressions": "error",

@@ -10,7 +10,11 @@ import { displayNotification } from "../utility/displayUserNotifications.js"; //
 const userData = getFromLocalStorage("profile");
 
 /**
- * Attaches submit handler to the update profile form after modal is rendered
+ * Attaches the click handler to the update-profile form's submit button. Does nothing if the form is missing.
+ * On submit it saves bio, avatar URL and banner URL to the API and to the "profile" entry in localStorage,
+ * shows a notification, and after 1.5 seconds closes the modal and reloads the page.
+ *
+ * @returns {void}
  */
 export function profileUpdater() {
   const submitBtn = document.querySelector(
