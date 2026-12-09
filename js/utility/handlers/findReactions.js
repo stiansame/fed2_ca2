@@ -18,7 +18,7 @@ export function findHeartIcon(card) {
 }
 
 /**
- * Colours the heart icon red when liked and resets it otherwise, and stores the state in data-liked.
+ * Colours the heart icon red when liked (and the whole like button on post cards) and resets it otherwise, and stores the state in data-liked.
  * Does nothing if no icon is given.
  *
  * @param {SVGElement|null} iconElement - The heart icon SVG element.
@@ -41,6 +41,12 @@ export function updateHeartIcon(iconElement, isLiked) {
   Object.entries(attributes).forEach(([attr, value]) => {
     iconElement.setAttribute(attr, value);
   });
+
+  // Post cards: highlight the whole like button when liked
+  const cardLikeBtn = iconElement.closest(".like-btn");
+  cardLikeBtn?.classList.toggle("bg-rose-100", isLikedBool);
+  cardLikeBtn?.classList.toggle("text-red-700", isLikedBool);
+  cardLikeBtn?.classList.toggle("text-gray-600", !isLikedBool);
 }
 
 /**
