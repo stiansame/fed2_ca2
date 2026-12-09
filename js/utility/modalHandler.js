@@ -99,7 +99,7 @@ export function createModal({
           } else {
             clearImagePreview();
           }
-        }, 500)
+        }, 500),
       ); // 500ms debounce to avoid excessive image loading
 
       // Also handle blur for when user tabs out or clicks elsewhere
@@ -186,7 +186,7 @@ const postModal = createModal({
     const tags = Array.from(form.querySelector("#tags").value.split(','))
       .map(tag => tag.trim())
       .filter(tag => tag.length > 0);
-    
+
     savePost({ title, content, imageUrl, tags });
   }
 });

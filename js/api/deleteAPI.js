@@ -20,7 +20,7 @@ export async function apiDelete(endpoint) {
     };
 
     //make delete request
-    const response = await fetch(url, {
+    await fetch(url, {
       method: "DELETE",
       headers,
     });

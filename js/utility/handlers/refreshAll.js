@@ -42,14 +42,14 @@ export async function refreshAll(postId, currentUser) {
     modalId: "commentModal",
     closeButtonId: "closeCommentModal",
     formId: "commentForm",
-    onOpen: (btn, modal) => {
+    onOpen: (btn) => {
       currentPostId = btn.dataset.postId;
     },
     onSubmit: async () => {
       await postComment(
         currentPostId,
         null,
-        document.querySelector("#commentContent").value
+        document.querySelector("#commentContent").value,
       );
       await refreshAll(postId, currentUser, followerCount);
     },
@@ -65,7 +65,7 @@ export async function refreshAll(postId, currentUser) {
     modalId: "replyModal",
     closeButtonId: "closeReplyModal",
     formId: "replyForm",
-    onOpen: (btn, modal) => {
+    onOpen: (btn) => {
       currentPostId = btn.dataset.postId;
       currentCommentId = Number(btn.dataset.commentId);
     },

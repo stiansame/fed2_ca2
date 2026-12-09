@@ -46,7 +46,7 @@ function hasReacted(post, name) {
   return (
     post.reactions &&
     post.reactions.some(
-      (reaction) => reaction.reactors && reaction.reactors.includes(name)
+      (reaction) => reaction.reactors && reaction.reactors.includes(name),
     )
   );
 }

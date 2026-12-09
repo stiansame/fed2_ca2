@@ -28,10 +28,9 @@ const userMail = document.getElementById("email");
 const userBio = document.getElementById("bio");
 const profileBio = document.getElementById("profileBio");
 
-const followButton = document.getElementById("followProfileBtn");
 const editButton = document.querySelector("button[aria-label='Edit profile']");
 const statsContainers = document.querySelectorAll(
-  "main .flex.justify-center .text-center"
+  "main .flex.justify-center .text-center",
 );
 
 /**
@@ -119,7 +118,6 @@ function renderProfile(profile) {
     bio = "",
     posts = [],
     _count = {},
-    isFollowing = false,
   } = profile;
 
   // Destructure _count
@@ -159,28 +157,6 @@ function renderProfile(profile) {
   // Use imported function to add hover info-boxes
   attachHoverInfoBox(followersStat, profile.followers || [], "Followers");
   attachHoverInfoBox(followingStat, profile.following || [], "Following");
-
-  // Follow button state
-  if (isFollowing) {
-    followButton.textContent = "Following";
-    followButton.classList.remove("bg-blue-700", "hover:bg-blue-900");
-    followButton.classList.add("bg-gray-500", "hover:bg-gray-700");
-  } else {
-    followButton.querySelector("span").textContent = "Follow";
-  }
-
-  // Add follow toggle event
-  followButton.addEventListener("click", () => toggleFollow(profile));
-}
-
-/**
- * Shows or hides the edit button based on ownership
- * @param {boolean} isOwnProfile
- */
-function toggleEditButton(isOwnProfile) {
-  if (editButton) {
-    editButton.classList.toggle("hidden", !isOwnProfile);
-  }
 }
 
 function renderNoPosts() {

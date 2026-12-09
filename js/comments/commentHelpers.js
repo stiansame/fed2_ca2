@@ -1,7 +1,7 @@
 import { formatTimeAgo } from "../utility/dateFormatter.js";
 import { checkOwnership } from "../user/userChecks.js";
 
-export function createCommentElement(comment, currentUser) {
+export function createCommentElement(comment) {
   const div = document.createElement("div");
   div.className = "p-4";
   div.dataset.commentId = comment.id;
@@ -10,7 +10,7 @@ export function createCommentElement(comment, currentUser) {
   div.innerHTML = `
     <div class="flex items-start space-x-3">
       <a href="/profile/index.html?username=${encodeURIComponent(
-        comment.author?.name || ""
+        comment.author?.name || "",
       )}" class="flex items-center gap-2 group">
         <div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 overflow-hidden">
           <img src="${
@@ -23,7 +23,7 @@ export function createCommentElement(comment, currentUser) {
       </a>
       <div class="flex-grow">
         <span class="text-xs text-gray-500">${formatTimeAgo(
-          comment.created
+          comment.created,
         )}</span>
         <p class="text-gray-800 mt-2">${comment.body}</p>
         <div class="mt-2 flex items-center justify-between w-full px-4">
@@ -49,7 +49,7 @@ export function createCommentElement(comment, currentUser) {
   return div;
 }
 
-export function createReplyElement(reply, currentUser) {
+export function createReplyElement(reply) {
   const div = document.createElement("div");
   div.className = "pt-2 bg-gray-50 p-2 rounded-md";
   div.dataset.commentId = reply.id;
@@ -57,7 +57,7 @@ export function createReplyElement(reply, currentUser) {
   div.innerHTML = `
     <div class="flex items-start space-x-3">
       <a href="/profile/index.html?username=${encodeURIComponent(
-        reply.author?.name || ""
+        reply.author?.name || "",
       )}" class="flex items-center gap-2 group">
         <div class="h-6 w-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 overflow-hidden">
           <img src="${
@@ -70,7 +70,7 @@ export function createReplyElement(reply, currentUser) {
       </a>
       <div class="w-full px-4">
         <span class="text-xs text-gray-500">${formatTimeAgo(
-          reply.created
+          reply.created,
         )}</span>
         <p class="text-gray-800 text-sm mt-1">${reply.body}</p>
         <div class="mt-2 flex justify-end w-full px-4">

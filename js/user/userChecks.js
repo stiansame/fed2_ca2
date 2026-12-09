@@ -57,7 +57,7 @@ export async function checkOwnership(type, data, buttonElement) {
     isOwner = author.name === loggedInUserName;
   } else {
     console.error(
-      "Invalid type provided. Must be 'post', 'profile', 'comment', or 'reply'."
+      "Invalid type provided. Must be 'post', 'profile', 'comment', or 'reply'.",
     );
     return false;
   }

@@ -38,7 +38,7 @@ async function userLogin(url, userData) {
     // Display error message to user
     displayNotification(
       "Login failed. Please check your credentials and try again.",
-      "error"
+      "error",
     );
     return false;
   }
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!validatePassword(password)) {
       displayNotification(
         "Password must be at least 8 characters long.",
-        "info"
+        "info",
       );
       return;
     }

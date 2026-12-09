@@ -1,6 +1,4 @@
 import { apiPut } from "../../api/putAPI.js";
-import { refreshAll } from "./refreshAll.js";
-import { fetchProfileData } from "../../posts/apiService.js";
 
 /**
  *
@@ -59,8 +57,16 @@ export async function setupFollowButton({
     followBtn.innerHTML = `<span>Please wait...</span>`;
   }
 
+  function renderState() {
+    if (following) {
+      setBtnFollowing();
+    } else {
+      setBtnFollow();
+    }
+  }
+
   // Initial render
-  following ? setBtnFollowing() : setBtnFollow();
+  renderState();
 
   // remove follow button for own profile
   if (userName === profileName) {
@@ -69,16 +75,17 @@ export async function setupFollowButton({
     followBtn.classList.remove("hidden");
   }
 
+  // on* properties, not addEventListener: this runs again after every follow, and each call must replace the old handlers.
   // Hover events for "Following" -> "Unfollow"
-  followBtn.addEventListener("mouseenter", () => {
+  followBtn.onmouseenter = () => {
     if (following) setBtnUnfollow();
-  });
-  followBtn.addEventListener("mouseleave", () => {
+  };
+  followBtn.onmouseleave = () => {
     if (following) setBtnFollowing();
-  });
+  };
 
   // Click toggles follow/unfollow
-  followBtn.addEventListener("click", async () => {
+  followBtn.onclick = async () => {
     setLoading();
     const action = following ? "unfollow" : "follow";
     const url = endpoints[action];
@@ -86,15 +93,15 @@ export async function setupFollowButton({
     try {
       await apiPut(url);
       following = !following;
-      following ? setBtnFollowing() : setBtnFollow();
+      renderState();
 
       if (onFollowChange) {
         await onFollowChange();
       }
     } catch (error) {
       console.error("Something went wrong", error);
-      following ? setBtnFollowing() : setBtnFollow();
+      renderState();
     }
     followBtn.disabled = false;
-  });
+  };
 }
