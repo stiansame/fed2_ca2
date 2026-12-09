@@ -36,7 +36,7 @@ export function createPostCard(postData, followerCount) {
   postToEditModal(postData);
 
   const imageUrl = media?.url || "/api/images/posts/fallback.jpg";
-  const imageAlt = media?.alt || "Post image";
+  const imageAlt = media?.alt || title;
   const authorName = author.name || "Unknown Author";
   const avatarUrl = author.avatar?.url || "";
   const avatarAlt = author.avatar?.alt || "Author avatar";
@@ -96,7 +96,7 @@ export function createPostCard(postData, followerCount) {
 
   const authorInfo = document.createElement("div");
 
-  const authorNameEl = document.createElement("h3");
+  const authorNameEl = document.createElement("h2");
   authorNameEl.className = "font-medium cursor-pointer";
   authorNameEl.textContent = authorName;
 
@@ -157,7 +157,8 @@ export function createPostCard(postData, followerCount) {
     "flex items-center gap-1 text-gray-600 hover:text-gray-800";
   likeBtn.id = "postLikeBtn";
   likeBtn.innerHTML = `
-  <i data-feather="heart" class="h-4 w-4"></i>
+  <i data-feather="heart" class="h-4 w-4" aria-hidden="true"></i>
+  <span class="sr-only">Like post. Likes:</span>
   <div class="like-count">${likeCount}</div>
 `;
 
@@ -168,7 +169,8 @@ export function createPostCard(postData, followerCount) {
   commentBtn.id = "postCommentBtn";
   commentBtn.dataset.postId = postData.id;
   commentBtn.innerHTML = `
-  <i data-feather="message-circle" class="h-4 w-4"></i>
+  <i data-feather="message-circle" class="h-4 w-4" aria-hidden="true"></i>
+  <span class="sr-only">Write a comment. Comments:</span>
   <span>${commentCount}</span>
 `;
 
@@ -178,7 +180,7 @@ export function createPostCard(postData, followerCount) {
   const editBtn = document.createElement("button");
   editBtn.className = "text-blue-700 hover:text-blue-900";
   editBtn.id = "editPostBtn";
-  editBtn.setAttribute("aria-label", "Edit Pofile");
+  editBtn.setAttribute("aria-label", "Edit post");
   editBtn.innerHTML = `<i data-feather="edit" class="h-6 w-6"></i>`;
 
   footer.appendChild(actions);

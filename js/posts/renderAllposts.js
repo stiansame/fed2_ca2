@@ -70,9 +70,9 @@ export function renderPosts(
       </div>
       <div class="flex flex-col">
         <div class="p-4">
-          <h3 class="text-lg font-semibold text-gray-800">
+          <h2 class="text-lg font-semibold text-gray-800">
             ${escapeHtml(post.title || "Untitled")}
-          </h3>
+          </h2>
           <p class="text-xs text-gray-500 mb-2">${authorInfo}</p>
           <div class="prose max-w-none">
             <p class="test-sm text-gray-700 whitespace-pre-line" style="white-space: normal;">
@@ -103,20 +103,22 @@ export function renderPosts(
           <div class="flex justify-between items-center">
             <div class="flex gap-4">
               <button id="postLikeBtn" class="like-btn flex items-center gap-1 text-gray-600 hover:text-gray-800" type="button">
-                <i data-feather="heart" class="h-4 w-4"></i>
+                <i data-feather="heart" class="h-4 w-4" aria-hidden="true"></i>
+                <span class="sr-only">Like post. Likes:</span>
                 <span class="like-count">${post._count?.reactions ?? 0}</span>
               </button>
               <button class="flex items-center gap-1 text-gray-600 hover:text-gray-800" type="button">
-                <i data-feather="message-circle" class="h-4 w-4"></i>
+                <i data-feather="message-circle" class="h-4 w-4" aria-hidden="true"></i>
+                <span class="sr-only">Comments:</span>
                 ${post._count?.comments ?? 0}
               </button>
             </div>
             <div class="flex gap-2">
-              <button class="text-gray-600 hover:text-gray-800" type="button">
-                <i data-feather="share-2" class="h-4 w-4"></i>
+              <button class="text-gray-600 hover:text-gray-800" type="button" aria-label="Share post">
+                <i data-feather="share-2" class="h-4 w-4" aria-hidden="true"></i>
               </button>
-              <button class="text-gray-600 hover:text-gray-800" type="button">
-                <i data-feather="bookmark" class="h-4 w-4"></i>
+              <button class="text-gray-600 hover:text-gray-800" type="button" aria-label="Bookmark post">
+                <i data-feather="bookmark" class="h-4 w-4" aria-hidden="true"></i>
               </button>
             </div>
           </div>

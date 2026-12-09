@@ -11,9 +11,16 @@ initScrollToTopButton();
 const menuButton = document.getElementById("menuButton");
 const navLinks = document.getElementById("navLinks");
 
+menuButton.setAttribute("aria-controls", "navLinks");
+menuButton.setAttribute("aria-expanded", "false");
+
 menuButton.addEventListener("click", () => {
   navLinks.classList.toggle("hidden");
   navLinks.classList.toggle("flex");
+  menuButton.setAttribute(
+    "aria-expanded",
+    String(!navLinks.classList.contains("hidden")),
+  );
   // No need to toggle flex-col, items-start, etc. if they're already in the default classes.
 });
 

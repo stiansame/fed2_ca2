@@ -114,13 +114,13 @@
             </div>
 
             <!-- Update Profile Modal -->
-            <div id="profileModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 opacity-0 pointer-events-none transition-opacity duration-200 backdrop-blur-md">
+            <div id="profileModal" aria-labelledby="profileModalTitle" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 opacity-0 pointer-events-none transition-opacity duration-200 backdrop-blur-md">
 
                 <div class="modal-content bg-white rounded-lg w-full max-w-lg mx-4 transform transition-all duration-200 scale-95 opacity-0">
                     <div class="p-6">
                         <div class="flex justify-between items-center mb-4">
-                            <h2 class="text-xl font-semibold">Update Profile</h2>
-                            <button id="closeProfileModal" class="text-gray-500 hover:text-gray-700">
+                            <h2 id="profileModalTitle" class="text-xl font-semibold">Update Profile</h2>
+                            <button id="closeProfileModal" type="button" aria-label="Close" class="text-gray-500 hover:text-gray-700">
                                 <i data-feather="x" class="h-6 w-6"></i>
                             </button>
                         </div>
@@ -128,7 +128,7 @@
 
                             <!-- Current Avatar -->
                             <div class="flex flex-col items-center space-y-2">
-                                <img id="currentAvatar" src="../api/images/profile/default_profile.jpg" alt="" class="h-24 w-24 rounded-full border-2 border-blue-700 object-cover">
+                                <img id="currentAvatar" src="../api/images/profile/default_profile.jpg" alt="Current avatar" class="h-24 w-24 rounded-full border-2 border-blue-700 object-cover">
                             </div>
 
                             <!-- Editable Avatar URLS -->
@@ -147,13 +147,13 @@
                             <!-- Name (not editable) -->
                             <div>
                                 <label for="name" class="sr-only">Name</label>
-                                <input type="text" id="name" value="" class="w-full px-3 py-2 border rounded-md bg-gray-100 text-gray-500 cursor-not-allowed" readonly>
+                                <input type="text" id="name" value="" class="w-full px-3 py-2 border rounded-md bg-gray-100 text-gray-600 cursor-not-allowed" readonly>
                             </div>
 
                             <!-- Email (not editable) -->
                             <div>
                                 <label for="email" class="sr-only">Email</label>
-                                <input type="email" id="email" value="" class="w-full px-3 py-2 border rounded-md bg-gray-100 text-gray-500 cursor-not-allowed" readonly>
+                                <input type="email" id="email" value="" class="w-full px-3 py-2 border rounded-md bg-gray-100 text-gray-600 cursor-not-allowed" readonly>
                             </div>
 
                             <!-- Editable Bio -->
@@ -179,7 +179,7 @@
 
             <!-- Posts Section -->
             <div class="bg-transparent p-6">
-                <h2 class="text-2xl font-bold text-white mb-4">Posts</h2>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Posts</h2>
                 <div class="space-y-4 postsContainer">
                     <!-- Loading state -->
                     <div class="bg-white rounded-lg shadow-md p-6 text-center">
