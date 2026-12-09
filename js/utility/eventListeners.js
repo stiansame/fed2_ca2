@@ -2,12 +2,15 @@ import { displayNotification } from "./displayUserNotifications.js";
 import { createLikeButtonHandler } from "./handlers/likeHandlers.js";
 import { deleteComment } from "../posts/apiService.js";
 import { refreshAll } from "../utility/handlers/refreshAll.js";
+import { getFromLocalStorage } from "../user/localStorage.js";
 
 /**
- * Attaches event listeners to the post card's interactive buttons.
+ * Attaches listeners to a post card's buttons: the like button toggles the like via the API,
+ * and the comment and edit buttons show an info notification.
  *
  * @param {HTMLElement} card - The root element of the post card.
- * @param {string} postId - The ID of the post.
+ * @param {string|number} postId - The ID of the post.
+ * @returns {void}
  */
 export function addPostEventListeners(card, postId) {
   const likeBtn = card.querySelector("#postLikeBtn");
@@ -31,6 +34,13 @@ export function addPostEventListeners(card, postId) {
   }
 }
 
+/**
+ * Adds click listeners that show a success notification to the update, comment, reply and new-post
+ * buttons found inside a modal.
+ *
+ * @param {HTMLElement} modal - The modal element to search for buttons.
+ * @returns {void}
+ */
 export function modalSubmitEventListener(modal) {
   const updatePostBtn = modal.querySelector("#updatePostBtn");
   if (updatePostBtn) {
@@ -62,8 +72,12 @@ export function modalSubmitEventListener(modal) {
 }
 
 /**
- * Adds event listeners to comment action buttons
- * @param {HTMLElement} container - Container with comment elements
+ * Adds listeners to the comment buttons in a container: reply shows an info notification;
+ * delete asks for confirmation, deletes the comment, shows a notification and re-renders the post
+ * (or shows an error notification if the delete fails).
+ *
+ * @param {HTMLElement} container - Element containing the rendered comments.
+ * @returns {void}
  */
 export function addCommentEventListeners(container) {
   // Reply buttons
@@ -75,23 +89,32 @@ export function addCommentEventListeners(container) {
 
   // Delete buttons
   container.querySelectorAll(".delete-comment-btn").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
+    btn.addEventListener("click", async (e) => {
       const postId = e.currentTarget.dataset.postId;
       const commentId = e.currentTarget.dataset.commentId;
-      if (confirm("Are you sure you want to delete this comment?")) {
-        //Call delete function
-        deleteComment(postId, commentId);
+      if (!confirm("Are you sure you want to delete this comment?")) return;
 
-        //Display Info
+      try {
+        await deleteComment(postId, commentId);
         displayNotification("Comment deleted", "warning");
 
         // reload Post
-        refreshAll(postId, commentId);
+        await refreshAll(postId, getFromLocalStorage("profile")?.name);
+      } catch (error) {
+        displayNotification(
+          error.message || "Could not delete comment.",
+          "error",
+        );
       }
     });
   });
 }
 
+/**
+ * Shows an info notification when the "new post" button (#newPostBtn) is clicked, if it exists.
+ *
+ * @returns {void}
+ */
 export function addNewPostListener() {
   const newPostBtn = document.getElementById("newPostBtn");
   if (newPostBtn) {
@@ -101,6 +124,11 @@ export function addNewPostListener() {
   }
 }
 
+/**
+ * Shows an info notification when the "edit profile" button (#editProfileBtn) is clicked, if it exists.
+ *
+ * @returns {void}
+ */
 export function editProfileButtonListener() {
   const editProfileBtn = document.getElementById("editProfileBtn");
   if (editProfileBtn) {

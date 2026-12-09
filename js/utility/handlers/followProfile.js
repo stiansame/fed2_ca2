@@ -1,19 +1,31 @@
 import { apiPut } from "../../api/putAPI.js";
 
 /**
+ * Checks whether a user is among a profile's followers.
  *
- * @param {string} name - Username from profile of CurentUser
- * @param {array} followers - array of followers from CurrenUser Profile
- * @returns - True or false
+ * @param {string} name - Name of the user to look for (usually the logged-in user).
+ * @param {Array<object>} followers - The profile's followers, each with a name.
+ * @returns {boolean} True if a follower has that name.
  */
-
-//Get currentUSer follow-state
 export function followState(name, followers) {
   return followers.some((f) => f.name === name);
 }
 
-//Follow/unfollow from Profile and set followstate in DOM
-
+/**
+ * Sets up a follow/unfollow button for a profile. Hides it on the user's own profile.
+ * The button shows "Follow" or "Following" ("Unfollow" on hover); a click sends the follow or
+ * unfollow request, updates the button and then calls onFollowChange. Calling it again on the same
+ * button replaces the previous handlers. Does nothing if the button is not found.
+ *
+ * @param {object} params - Setup options.
+ * @param {string} params.btnId - ID of the button element.
+ * @param {string} params.profileName - Name of the profile to follow or unfollow.
+ * @param {string} params.userName - Name of the logged-in user.
+ * @param {Array<object>} params.followersArray - The profile's current followers.
+ * @param {Function} [params.onFollowChange] - Async function called after a successful follow/unfollow.
+ * @param {{follow: string, unfollow: string}} [params.endpoints] - API paths; default to the Noroff follow/unfollow endpoints for profileName.
+ * @returns {Promise<void>} Resolves when the button is set up.
+ */
 export async function setupFollowButton({
   btnId,
   profileName,

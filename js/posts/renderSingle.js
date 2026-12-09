@@ -21,11 +21,12 @@ import { refreshAll } from "../utility/handlers/refreshAll.js";
 import { getFromLocalStorage } from "../user/localStorage.js";
 import { setupFollowButton } from "../utility/handlers/followProfile.js";
 import { updateCount } from "../utility/textCounter.js";
+import { escapeHtml } from "../utility/sanitizer.js";
 
 // Global state
 let postData = null;
 let comments = [];
-const currentUser = null;
+const currentUser = getFromLocalStorage("profile")?.name;
 let followerCount = null;
 
 /**
@@ -71,7 +72,7 @@ async function initPage() {
           <a href="single.html?id=${
             post.id
           }" class="text-blue-700 hover:text-blue-900 block text-sm">
-            ${post.title ? post.title : "(Untitled post)"}
+            ${escapeHtml(post.title || "(Untitled post)")}
           </a>
         `;
             list.appendChild(li);
@@ -143,7 +144,7 @@ async function initPage() {
           null,
           document.querySelector("#commentContent").value,
         );
-        await refreshAll(currentPostId, currentUser, followerCount);
+        await refreshAll(currentPostId, currentUser);
       },
     });
 
@@ -173,7 +174,7 @@ async function initPage() {
         const replyValue = document.querySelector("#replyContent").value;
 
         await postComment(currentPostId, currentCommentId, replyValue);
-        await refreshAll(currentPostId, currentUser, followerCount);
+        await refreshAll(currentPostId, currentUser);
       },
     });
 

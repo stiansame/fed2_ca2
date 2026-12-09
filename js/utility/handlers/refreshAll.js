@@ -8,6 +8,16 @@ import { createModal } from "../createModal.js";
 import { createPostCard } from "../../posts/postRenderer.js";
 import { setupFollowButton } from "./followProfile.js";
 
+/**
+ * Re-renders the single-post page after a change (comment, reply, follow): fetches the post and its
+ * author's profile again, rebuilds the post card, the follow button and the comments, and re-wires the
+ * comment and reply modals so new submissions also trigger a refresh.
+ *
+ * @param {string|number} postId - ID of the post shown on the page.
+ * @param {string} currentUser - Name of the logged-in user (used for the follow button).
+ * @returns {Promise<void>} Resolves when the page has been re-rendered.
+ * @throws {Error} If fetching the post or profile fails.
+ */
 export async function refreshAll(postId, currentUser) {
   //Fetch the updated post data (includes updated comments & reactions)
   const updatedPost = await fetchPost(postId);
@@ -51,7 +61,7 @@ export async function refreshAll(postId, currentUser) {
         null,
         document.querySelector("#commentContent").value,
       );
-      await refreshAll(postId, currentUser, followerCount);
+      await refreshAll(postId, currentUser);
     },
   });
 
@@ -72,7 +82,7 @@ export async function refreshAll(postId, currentUser) {
     onSubmit: async () => {
       const replyValue = document.querySelector("#replyContent").value;
       await postComment(currentPostId, currentCommentId, replyValue);
-      await refreshAll(postId, currentUser, followerCount);
+      await refreshAll(postId, currentUser);
     },
   });
 }

@@ -2,6 +2,15 @@ import { API_BASE } from "./apiEndpoints.js";
 import { getFromLocalStorage } from "../user/localStorage.js";
 import { socialKey } from "./apiKeys.js";
 
+/**
+ * Sends an authenticated PUT request to the Noroff API and returns the parsed JSON.
+ * The body is only sent when one is given. On a 401 response the user is redirected to the login page.
+ *
+ * @param {string} endpoint - API path appended to API_BASE, e.g. "/social/posts/123".
+ * @param {object} [body] - Optional data sent as the JSON request body.
+ * @returns {Promise<object|null>} The parsed response body, or null if the response has no JSON body.
+ * @throws {Error} If no access token is stored, or the response is not ok.
+ */
 export async function apiPut(endpoint, body) {
   try {
     const url = new URL(API_BASE + endpoint);

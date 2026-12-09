@@ -1,7 +1,10 @@
 /**
- * Displays a notification to all elements with the class 'notification'
- * @param {string} message - Notification message
- * @param {string} type - Notification type: 'info', 'success', 'error', 'warning'
+ * Shows a message in every .notification element on the page, coloured by type, and hides it again
+ * after 3 seconds. Does nothing if the page has no .notification element.
+ *
+ * @param {string} message - The text to show.
+ * @param {"info"|"success"|"error"|"warning"} [type="info"] - Notification type; unknown types are shown as info.
+ * @returns {void}
  */
 export function displayNotification(message, type = "info") {
   const notifications = document.querySelectorAll(".notification");

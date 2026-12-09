@@ -1,3 +1,12 @@
+/**
+ * Shows a "back to top" button once the page is scrolled past a distance, and scrolls smoothly
+ * to the top when it is clicked. Logs a warning if the button is not found.
+ *
+ * @param {object} [options={}] - Button options.
+ * @param {number} [options.scrollDistance=300] - Pixels scrolled before the button appears.
+ * @param {string} [options.buttonId="scrollToTopBtn"] - ID of the button element.
+ * @returns {void}
+ */
 export function initScrollToTopButton({
   scrollDistance = 300,
   buttonId = "scrollToTopBtn",

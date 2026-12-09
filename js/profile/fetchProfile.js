@@ -105,8 +105,11 @@ async function fetchSingleProfile() {
 }
 
 /**
- * Renders the profile information
- * @param {Object} profile
+ * Fills the profile page (avatar, banner, name, bio, post/follower/following counts and the edit form)
+ * with a profile's data, and adds hover boxes listing followers and following.
+ *
+ * @param {object} profile - Profile object from the Noroff API.
+ * @returns {void}
  */
 function renderProfile(profile) {
   // Destructure needed fields from profile

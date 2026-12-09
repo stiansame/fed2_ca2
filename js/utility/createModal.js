@@ -1,31 +1,32 @@
-/**
- * Sets up a modal dialog with open/close logic and optional form handling.
- *
- * @param {Object} options - Modal setup options.
- * @param {string} options.openButtonSelector - CSS selector or ID (#id) for button(s) that open the modal.
- * @param {string} options.modalId - The ID of the modal element to display.
- * @param {string} options.closeButtonId - The ID of the button that closes the modal.
- *@param {string} [options.modalContentId="modalContent"] - Content wrapper ID (default: "modalContent")
+import { deletePost } from "../posts/apiService.js";
+import { getUrlParam } from "./urlHandler.js";
+import { displayNotification } from "./displayUserNotifications.js";
 
- * @param {string} [options.formId] - Optional. The ID of a form inside the modal, if you want to handle form submission.
- * @param {function} [options.onSubmit] - Optional. Async function called when the form submits. Should throw on error.
- * @param {function} [options.onOpen] - Optional. Function called when the modal is opened. Receives (triggerBtn, modalElem).
+/**
+ * Wires up a modal: open buttons, close button, click on the backdrop and Escape close it.
+ * Calling it again for the same modal replaces the listeners from the previous call.
+ * The modal's .modal-content element is animated in and out with Tailwind classes.
+ * If formId is given, a #deletePostBtn inside the modal deletes the post from the URL's ?id= after
+ * confirmation and goes back a page 1.5 seconds after a successful delete; with onSubmit, the form submit calls onSubmit and
+ * closes the modal 2 seconds later, or shows an error notification if it throws.
  *
+ * @param {object} options - Modal setup options.
+ * @param {string} options.openButtonSelector - "#id" for one button, or any CSS selector for several open buttons.
+ * @param {string} options.modalId - ID of the modal element.
+ * @param {string} options.closeButtonId - ID of the button that closes the modal.
+ * @param {string} [options.formId] - ID of a form inside the modal; enables delete-post and submit handling.
+ * @param {Function} [options.onSubmit] - Async function called on form submit; should throw on error.
+ * @param {Function} [options.onOpen] - Called when the modal opens, with (triggerButton, modalElement).
  * @returns {void}
  *
  * @example
  * // Simple modal without form
  * createModal({
- *   openButtonSelector: '#openModalBtn',
- *   modalId: 'modal',
- *   closeButtonId: 'modalClose'
+ *   openButtonSelector: "#openModalBtn",
+ *   modalId: "modal",
+ *   closeButtonId: "modalClose",
  * });
  */
-
-import { deletePost } from "../posts/apiService.js";
-import { getUrlParam } from "./urlHandler.js";
-import { displayNotification } from "./displayUserNotifications.js";
-
 export function createModal({
   openButtonSelector, // can be a selector string (class, attribute, or #id)
   modalId,
@@ -53,6 +54,12 @@ export function createModal({
   const modalContent = modal.querySelector(".modal-content");
   const closeButton = document.getElementById(closeButtonId);
   const form = formId ? document.getElementById(formId) : null;
+
+  // The single-post page calls this again after every refresh: drop the previous call's listeners,
+  // otherwise each submit runs once per call (stale post id -> "/posts/null/comment", and duplicate comments).
+  modal._modalListeners?.abort();
+  modal._modalListeners = new AbortController();
+  const { signal } = modal._modalListeners;
 
   /*   if (!openButtons.length || !modal || !closeButton) {
     console.warn(
@@ -91,57 +98,73 @@ export function createModal({
     }
   }
 
-  openButtons.forEach((btn) => btn.addEventListener("click", openModal));
-  closeButton.addEventListener("click", closeModal);
+  openButtons.forEach((btn) =>
+    btn.addEventListener("click", openModal, { signal }),
+  );
+  closeButton.addEventListener("click", closeModal, { signal });
 
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) {
-      closeModal();
-    }
-  });
+  modal.addEventListener(
+    "click",
+    (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    },
+    { signal },
+  );
 
   //deletebutton listener
-  modal.addEventListener("click", (e) => {
-    if (form && e.target.matches("#deletePostBtn")) {
-      const postId = getUrlParam("id");
-      if (confirm("Are you sure you want to delete this post?")) {
+  modal.addEventListener(
+    "click",
+    async (e) => {
+      if (form && e.target.matches("#deletePostBtn")) {
+        const postId = getUrlParam("id");
+        if (!confirm("Are you sure you want to delete this post?")) return;
+
         closeModal();
-        //call delete function
-        deletePost(postId);
-
-        //Display Info
-        setTimeout(() => {
+        try {
+          await deletePost(postId);
           displayNotification("Post deleted", "warning");
-        }, 1500);
-      }
 
-      //Go back to previous page and reload
-      sessionStorage.setItem("reloadOnBack", "true");
-      setTimeout(() => {
-        window.history.back();
-      }, 3000);
-    }
-  });
+          //Go back to previous page and reload
+          sessionStorage.setItem("reloadOnBack", "true");
+          setTimeout(() => {
+            window.history.back();
+          }, 1500);
+        } catch (error) {
+          displayNotification(
+            error.message || "Could not delete post.",
+            "error",
+          );
+        }
+      }
+    },
+    { signal },
+  );
 
   if (form && typeof onSubmit === "function") {
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const submitBtn = form.querySelector('[type="submit"]');
-      if (submitBtn) submitBtn.disabled = true;
+    form.addEventListener(
+      "submit",
+      async (e) => {
+        e.preventDefault();
+        const submitBtn = form.querySelector('[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
 
-      try {
-        await onSubmit();
+        try {
+          await onSubmit();
 
-        // Wait 2 seconds, then close the modal and clear the message
-        setTimeout(() => {
-          closeModal();
-        }, 2000);
-      } catch (error) {
-        displayNotification("Oh no! Something Happened! Try again", "error");
-        console.error("Modal form submission failed:", error);
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-      }
-    });
+          // Wait 2 seconds, then close the modal and clear the message
+          setTimeout(() => {
+            closeModal();
+          }, 2000);
+        } catch (error) {
+          displayNotification("Oh no! Something Happened! Try again", "error");
+          console.error("Modal form submission failed:", error);
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      },
+      { signal },
+    );
   }
 }

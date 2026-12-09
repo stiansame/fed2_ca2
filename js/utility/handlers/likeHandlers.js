@@ -3,11 +3,12 @@ import { fetchCurrentUser } from "../../user/userChecks.js";
 import { findHeartIcon, updateHeartIcon } from "./findReactions.js";
 
 /**
- * Handles generic reaction toggle with total count update
+ * Creates a click handler that toggles the logged-in user's ❤️ reaction on a post via the API,
+ * then updates the card's heart icon and like count from the response. Errors are logged, not thrown.
  *
- * @param {HTMLElement} card - The post card element
- * @param {string} postId - The ID of the post
- * @returns {Function} - The event handler function
+ * @param {HTMLElement} card - The post card element.
+ * @param {string|number} postId - The ID of the post.
+ * @returns {function(): Promise<void>} The async click handler.
  */
 export function createLikeButtonHandler(card, postId) {
   return async () => {

@@ -7,8 +7,8 @@ import { displayNotification } from "../utility/displayUserNotifications.js";
  *
  * @async
  * @function fetchCurrentUser
- * @returns {Promise<Object|string>} Resolves to the user profile object if found,
- * or the string "undefined" if not found or on error.
+ * @returns {Promise<object|string>} Resolves to the user profile object if found,
+ * or the string "undefined" (not the value undefined) if not found or on error.
  */
 export async function fetchCurrentUser() {
   try {
@@ -27,12 +27,13 @@ export async function fetchCurrentUser() {
 }
 
 /**
- * Generalized function to check ownership for posts, profiles, comments, and replies.
- * Optionally shows/hides a button based on ownership.
- * @param {'post'|'profile'|'comment'|'reply'} type
- * @param {Object} data
- * @param {HTMLElement} [buttonElement] - Optional button to show/hide based on ownership
- * @returns {Promise<boolean>} - true if owner, false otherwise
+ * Checks whether the logged-in user owns a post, profile, comment or reply, by comparing names.
+ * Optionally shows the button if the user is the owner and hides it otherwise.
+ *
+ * @param {"post"|"profile"|"comment"|"reply"} type - What kind of item data is.
+ * @param {object} data - The item: a post/comment/reply (compared on author.name) or a profile (compared on name).
+ * @param {HTMLElement} [buttonElement] - Optional button to show/hide based on ownership.
+ * @returns {Promise<boolean>} True if the logged-in user is the owner, otherwise false (also for an invalid type).
  */
 export async function checkOwnership(type, data, buttonElement) {
   const loggedInUser = await fetchCurrentUser();

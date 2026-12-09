@@ -5,6 +5,7 @@ import { updateCount } from "./utility/textCounter.js";
 import { renderPosts } from "./posts/renderAllposts.js";
 import { fetchCurrentUser } from "./user/userChecks.js";
 import { addNewPostListener } from "./utility/eventListeners.js";
+import { escapeHtml } from "./utility/sanitizer.js";
 
 // ---- FEED STATE ----
 let postData = [];
@@ -140,7 +141,7 @@ async function fetchAndRenderSearch(loadMoreBtn) {
 
     // Show "No results" message if searchData is empty
     if (searchData.length === 0) {
-      postsContainer.innerHTML = `<div class="text-gray-500 text-center py-8 w-full">No posts found for "${searchQuery}".</div>`;
+      postsContainer.innerHTML = `<div class="text-gray-500 text-center py-8 w-full">No posts found for "${escapeHtml(searchQuery)}".</div>`;
       loadMoreBtn.style.display = "none";
       return;
     }

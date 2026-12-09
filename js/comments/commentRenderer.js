@@ -2,10 +2,14 @@ import { addCommentEventListeners } from "../utility/eventListeners.js";
 import { createCommentElement, createReplyElement } from "./commentHelpers.js";
 
 /**
- * Renders comments in the provided container
- * @param {Array} comments - Array of comment objects
- * @param {Object} currentUser - Current user data
- * @param {HTMLElement} container - Container element for comments
+ * Replaces the content of a container with the comments, nesting replies under their parent comment.
+ * Shows a "No comments yet" message when the list is empty, then refreshes Feather icons and
+ * attaches the comment button listeners.
+ *
+ * @param {Array<object>} comments - Comment objects from the Noroff API.
+ * @param {*} currentUser - Not used; kept so existing calls keep working.
+ * @param {HTMLElement} container - The element to render the comments into.
+ * @returns {void}
  */
 export function renderComments(comments, currentUser, container) {
   if (!container) {

@@ -7,10 +7,12 @@ const editModalPostTags = document.getElementById("editTags");
 const editModalPostImageUrl = document.getElementById("editPostImageUrl");
 
 /**
- * Creates a post card element from post data
- * @param {Object} postData - The post data
- * @param {number} followerCount - Follower count for the post author
- * @returns {HTMLElement} - The post card element
+ * Creates the full post card for the single-post page: image, author with follower count, title, body,
+ * tags and like/comment buttons. Shows an error notification and returns an empty div if postData is missing.
+ *
+ * @param {object} postData - Post object from the Noroff API (with author, reactions and comments).
+ * @param {number} followerCount - Number of followers of the post author.
+ * @returns {HTMLElement} The post card element (not yet inserted in the page).
  */
 export function createPostCard(postData, followerCount) {
   if (!postData) {
@@ -196,6 +198,12 @@ export function createPostCard(postData, followerCount) {
   return card;
 }
 
+/**
+ * Fills the edit-post modal fields (title, content, comma-separated tags, image URL) with a post's values.
+ *
+ * @param {object} post - Post object from the Noroff API.
+ * @returns {void}
+ */
 export function postToEditModal(post) {
   editModalPostTitle.value = post.title;
   editModalPostContent.value = post.body;
