@@ -57,7 +57,7 @@ Netlify publishes the repository root, with the built `css/style.css` committed.
 - [x] Follow and unfollow a profile.
 - [x] React to a post, with the heart and counter showing if you have liked it.
 
-**Extras**
+**🔔 Bells & Whistles 🎵**
 
 - [x] Profile page for every user, linked from posts and comments.
 - [x] Clickable tags that show all posts with the same tag.
